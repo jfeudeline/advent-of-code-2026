@@ -1,5 +1,5 @@
+use crate::read_file;
 use std::collections::HashMap;
-use std::fs;
 
 pub fn run(input_file: &str) {
     println!("\n---------- DAY 01 ----------");
@@ -15,7 +15,7 @@ pub fn run(input_file: &str) {
 }
 
 fn parse_input(input_file: &str) -> String {
-    fs::read_to_string(input_file).expect("Should have been able to read the file")
+    read_file(input_file)
 }
 
 fn sorted_counts(contents: &str) -> Vec<(&str, i32)> {
@@ -31,7 +31,7 @@ fn sorted_counts(contents: &str) -> Vec<(&str, i32)> {
     counts
 }
 
-pub fn part_01(counts: &Vec<(&str, i32)>) -> String {
+pub fn part_01(counts: &[(&str, i32)]) -> String {
     let mut mul = 1;
     let l = counts.len();
     for (key, _) in &counts[(l - 3)..l] {
@@ -41,7 +41,7 @@ pub fn part_01(counts: &Vec<(&str, i32)>) -> String {
     mul.to_string()
 }
 
-pub fn part_02(counts: &Vec<(&str, i32)>) -> String {
+pub fn part_02(counts: &[(&str, i32)]) -> String {
     let mut mul = 1;
     for (key, _) in &counts[0..3] {
         let n: usize = key.parse().unwrap();
